@@ -52,15 +52,15 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-on-dark);
+  color: var(--header-accent-ink);
   padding: 6px 0;
   border-bottom: 2px solid transparent;
 }
 
 .nav-links a.active,
 .nav-links a:hover {
-  color: var(--bg-accent-yellow);
-  border-bottom-color: var(--bg-accent-yellow);
+  color: var(--header-accent-ink);
+  border-bottom-color: var(--header-accent-ink);
 }
 
 .header-actions {
@@ -72,9 +72,9 @@
 .icon-btn,
 .lang-select,
 .burger-btn {
-  background-color: var(--bg-surface);
-  color: var(--bg-plum-band);
-  border: 1px solid var(--bg-accent-yellow);
+  background-color: var(--header-control-bg);
+  color: var(--header-accent-ink);
+  border: 1px solid var(--header-control-border);
   border-radius: 0;
   padding: 6px 10px;
   font-size: 0.72rem;
@@ -86,13 +86,13 @@
 .icon-btn:hover,
 .lang-select:hover,
 .burger-btn:hover {
-  background-color: var(--bg-accent-yellow);
+  background-color: var(--header-accent-ink);
   color: var(--bg-plum-band);
 }
 
 .burger-btn { display: none; }
 
-/* Hero в стиле Cherry Cola + Cotton Candy + полосы */
+/* Hero */
 .editorial-hero {
   position: relative;
   min-height: 78vh;
@@ -338,7 +338,7 @@
 .card-actions .btn-primary,
 .card-actions .btn-secondary { padding: 10px 12px; font-size: 0.7rem; }
 
-/* Ribbon в полоску Cherry Cola + Lemon Soda */
+/* Ribbon */
 .blossom-ribbon {
   position: relative;
   z-index: 3;

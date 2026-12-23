@@ -2,12 +2,12 @@
 
 :root,
 [data-theme='light'] {
-  --bg-canvas: #F5E7B8; /* Lemon Soda (тёплый, без чистого белого) */
-  --bg-surface: #FFD7E7; /* Cotton Candy */
+  --bg-canvas: #F5E7B8;
+  --bg-surface: #FFD7E7;
   --bg-elevated: #F4B8CF;
   --bg-accent-pink: #FFD7E7;
   --bg-accent-yellow: #F5E7B8;
-  --bg-accent-coral: #47131C; /* Cherry Cola */
+  --bg-accent-coral: #47131C;
   --bg-dark-band: #47131C;
   --bg-plum-band: #47131C;
   --bg-hero: #FFD7E7;
@@ -24,6 +24,9 @@
   --stripe-a: #47131C;
   --stripe-b: #FFD7E7;
   --stripe-c: #F5E7B8;
+  --header-accent-ink: #A7D4E8;
+  --header-control-bg: #360E15;
+  --header-control-border: #A7D4E8;
 }
 
 [data-theme='dark'] {
@@ -49,6 +52,9 @@
   --stripe-a: #1E070B;
   --stripe-b: #47131C;
   --stripe-c: #FFD7E7;
+  --header-accent-ink: #A7D4E8;
+  --header-control-bg: #2A0B11;
+  --header-control-border: #A7D4E8;
 }
 
 *,
@@ -108,7 +114,6 @@ img {
   object-fit: cover;
 }
 
-/* Полосатые принты в духе референса (чёткие полосы, без градиентов) */
 .print-stripes-cherry-pink {
   background-image: repeating-linear-gradient(
     90deg,
@@ -133,7 +138,6 @@ img {
   );
 }
 
-/* Мягкий фоновый слой */
 .blossom-snow-layer {
   position: fixed;
   inset: 0;
