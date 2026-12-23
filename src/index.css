@@ -1,44 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
 :root,
 [data-theme='light'] {
   --bg-canvas: #B8C59A;
-  --bg-surface: #91A77C;
+  --bg-surface: #A9B88B;
   --bg-elevated: #D6A27E;
   --bg-accent-pink: #E5A0B2;
   --bg-accent-yellow: #E8C96B;
   --bg-accent-coral: #F07875;
   --bg-dark-band: #627B58;
   --bg-plum-band: #382A32;
-  --bg-input: #D6A27E;
+  --bg-input: #91A77C;
   --text-primary: #382A32;
   --text-secondary: #63433D;
   --text-on-dark: #E5A0B2;
   --text-on-green: #E8C96B;
-  --border-subtle: #627B58;
-  --border-strong: #382A32;
+  --border-subtle: rgba(56, 42, 50, 0.22);
+  --border-strong: rgba(56, 42, 50, 0.55);
   --rose-accent: #D87586;
   --burgundy-accent: #9B526A;
 }
 
 [data-theme='dark'] {
   --bg-canvas: #382A32;
-  --bg-surface: #63433D;
-  --bg-elevated: #9B526A;
+  --bg-surface: #45343D;
+  --bg-elevated: #63433D;
   --bg-accent-pink: #63433D;
   --bg-accent-yellow: #627B58;
   --bg-accent-coral: #9B526A;
-  --bg-dark-band: #627B58;
-  --bg-plum-band: #382A32;
-  --bg-input: #63433D;
+  --bg-dark-band: #4A5F43;
+  --bg-plum-band: #2C2027;
+  --bg-input: #45343D;
   --text-primary: #E5A0B2;
   --text-secondary: #D6A27E;
   --text-on-dark: #E8C96B;
   --text-on-green: #E5A0B2;
-  --border-subtle: #91A77C;
-  --border-strong: #D87586;
+  --border-subtle: rgba(229, 160, 178, 0.18);
+  --border-strong: rgba(229, 160, 178, 0.48);
   --rose-accent: #D87586;
-  --burgundy-accent: #F07875;
+  --burgundy-accent: #9B526A;
 }
 
 *,
@@ -54,6 +54,8 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -64,7 +66,8 @@ h3,
 h4,
 .font-editorial {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 a {
@@ -90,7 +93,7 @@ img {
   object-fit: cover;
 }
 
-/* Snow background layer (never blocks clicks) */
+/* Subtle luxury snow */
 .blossom-snow-layer {
   position: fixed;
   inset: 0;
@@ -101,57 +104,31 @@ img {
 
 .blossom-flake {
   position: absolute;
-  top: -24px;
+  top: -20px;
   border-radius: 50%;
   background-color: var(--bg-accent-yellow);
-  opacity: 0.32;
+  opacity: 0.2;
   animation-name: blossom-snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
 @keyframes blossom-snow-fall {
-  0% {
-    transform: translate3d(0, -24px, 0);
-  }
-  50% {
-    transform: translate3d(18px, 50vh, 0);
-  }
-  100% {
-    transform: translate3d(-14px, 105vh, 0);
-  }
+  0% { transform: translate3d(0, -20px, 0); }
+  50% { transform: translate3d(14px, 50vh, 0); }
+  100% { transform: translate3d(-10px, 105vh, 0); }
 }
 
-/* Floating petal accents */
 .blossom-petal {
-  position: absolute;
-  width: 14px;
-  height: 9px;
-  border-radius: 100% 0 100% 0;
-  background-color: var(--rose-accent);
-  opacity: 0.45;
-  pointer-events: none;
-  animation: blossom-petal-drift 9s ease-in-out infinite;
-}
-
-@keyframes blossom-petal-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(12deg);
-  }
-  50% {
-    transform: translate3d(16px, -18px, 0) rotate(38deg);
-  }
+  display: none; /* Убрали декоративные мультяшные лепестки для чистого editorial-вида */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blossom-snow-layer,
-  .blossom-petal {
+  .blossom-snow-layer {
     display: none;
   }
 }
 
-.motion-paused .blossom-snow-layer,
-.motion-paused .blossom-petal {
+.motion-paused .blossom-snow-layer {
   display: none;
 }
