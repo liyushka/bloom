@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root,
+[data-theme='light'] {
+  --bg-canvas: #B8C59A;
+  --bg-surface: #91A77C;
+  --bg-elevated: #D6A27E;
+  --bg-accent-pink: #E5A0B2;
+  --bg-accent-yellow: #E8C96B;
+  --bg-accent-coral: #F07875;
+  --bg-dark-band: #627B58;
+  --bg-plum-band: #382A32;
+  --bg-input: #D6A27E;
+  --text-primary: #382A32;
+  --text-secondary: #63433D;
+  --text-on-dark: #E5A0B2;
+  --text-on-green: #E8C96B;
+  --border-subtle: #627B58;
+  --border-strong: #382A32;
+  --rose-accent: #D87586;
+  --burgundy-accent: #9B526A;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #382A32;
+  --bg-surface: #63433D;
+  --bg-elevated: #9B526A;
+  --bg-accent-pink: #63433D;
+  --bg-accent-yellow: #627B58;
+  --bg-accent-coral: #9B526A;
+  --bg-dark-band: #627B58;
+  --bg-plum-band: #382A32;
+  --bg-input: #63433D;
+  --text-primary: #E5A0B2;
+  --text-secondary: #D6A27E;
+  --text-on-dark: #E8C96B;
+  --text-on-green: #E5A0B2;
+  --border-subtle: #91A77C;
+  --border-strong: #D87586;
+  --rose-accent: #D87586;
+  --burgundy-accent: #F07875;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: var(--text-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Snow background layer (never blocks clicks) */
+.blossom-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.blossom-flake {
+  position: absolute;
+  top: -24px;
+  border-radius: 50%;
+  background-color: var(--bg-accent-yellow);
+  opacity: 0.32;
+  animation-name: blossom-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes blossom-snow-fall {
+  0% {
+    transform: translate3d(0, -24px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-14px, 105vh, 0);
+  }
+}
+
+/* Floating petal accents */
+.blossom-petal {
+  position: absolute;
+  width: 14px;
+  height: 9px;
+  border-radius: 100% 0 100% 0;
+  background-color: var(--rose-accent);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: blossom-petal-drift 9s ease-in-out infinite;
+}
+
+@keyframes blossom-petal-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(16px, -18px, 0) rotate(38deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blossom-snow-layer,
+  .blossom-petal {
+    display: none;
+  }
+}
+
+.motion-paused .blossom-snow-layer,
+.motion-paused .blossom-petal {
+  display: none;
+}
