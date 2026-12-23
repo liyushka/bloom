@@ -42,7 +42,10 @@ export default function Page1() {
             <span>{t.home.kicker}</span>
             <span className="hero-badge">🌷 🦢 {t.home.seasonBadge}</span>
           </div>
-          <h1 className="hero-title">{t.home.heroTitle}</h1>
+          <h1 className="hero-title">
+            <span>Blossom</span>
+            {t.home.heroTitle}
+          </h1>
           <p className="hero-copy">{t.home.heroCopy}</p>
           <div className="btn-row">
             <Link to="/catalog" className="btn-primary">{t.actions.shopNow}</Link>
