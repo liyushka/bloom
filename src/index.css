@@ -2,41 +2,41 @@
 
 :root,
 [data-theme='light'] {
-  --bg-canvas: #B8C59A;
-  --bg-surface: #A9B88B;
-  --bg-elevated: #D6A27E;
+  --bg-canvas: #E9C7B4;
+  --bg-surface: #DFB09C;
+  --bg-elevated: #D87586;
   --bg-accent-pink: #E5A0B2;
   --bg-accent-yellow: #E8C96B;
   --bg-accent-coral: #F07875;
   --bg-dark-band: #627B58;
   --bg-plum-band: #382A32;
-  --bg-input: #91A77C;
+  --bg-input: #D6A27E;
   --text-primary: #382A32;
-  --text-secondary: #63433D;
-  --text-on-dark: #E5A0B2;
+  --text-secondary: #9B526A;
+  --text-on-dark: #F2D8C9;
   --text-on-green: #E8C96B;
-  --border-subtle: rgba(56, 42, 50, 0.22);
-  --border-strong: rgba(56, 42, 50, 0.55);
+  --border-subtle: rgba(56, 42, 50, 0.24);
+  --border-strong: #382A32;
   --rose-accent: #D87586;
   --burgundy-accent: #9B526A;
 }
 
 [data-theme='dark'] {
-  --bg-canvas: #382A32;
-  --bg-surface: #45343D;
+  --bg-canvas: #241920;
+  --bg-surface: #382A32;
   --bg-elevated: #63433D;
-  --bg-accent-pink: #63433D;
-  --bg-accent-yellow: #627B58;
-  --bg-accent-coral: #9B526A;
+  --bg-accent-pink: #9B526A;
+  --bg-accent-yellow: #E8C96B;
+  --bg-accent-coral: #F07875;
   --bg-dark-band: #4A5F43;
-  --bg-plum-band: #2C2027;
-  --bg-input: #45343D;
-  --text-primary: #E5A0B2;
-  --text-secondary: #D6A27E;
-  --text-on-dark: #E8C96B;
-  --text-on-green: #E5A0B2;
-  --border-subtle: rgba(229, 160, 178, 0.18);
-  --border-strong: rgba(229, 160, 178, 0.48);
+  --bg-plum-band: #1B1217;
+  --bg-input: #4A3742;
+  --text-primary: #F2D8C9;
+  --text-secondary: #E8C96B;
+  --text-on-dark: #F2D8C9;
+  --text-on-green: #E8C96B;
+  --border-subtle: rgba(242, 216, 201, 0.2);
+  --border-strong: #E8C96B;
   --rose-accent: #D87586;
   --burgundy-accent: #9B526A;
 }
@@ -55,7 +55,7 @@ body {
   color: var(--text-primary);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -93,7 +93,6 @@ img {
   object-fit: cover;
 }
 
-/* Subtle luxury snow */
 .blossom-snow-layer {
   position: fixed;
   inset: 0;
@@ -107,7 +106,7 @@ img {
   top: -20px;
   border-radius: 50%;
   background-color: var(--bg-accent-yellow);
-  opacity: 0.2;
+  opacity: 0.24;
   animation-name: blossom-snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -120,15 +119,11 @@ img {
 }
 
 .blossom-petal {
-  display: none; /* Убрали декоративные мультяшные лепестки для чистого editorial-вида */
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blossom-snow-layer {
-    display: none;
-  }
+  .blossom-snow-layer { display: none; }
 }
 
-.motion-paused .blossom-snow-layer {
-  display: none;
-}
+.motion-paused .blossom-snow-layer { display: none; }

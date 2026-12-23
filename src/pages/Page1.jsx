@@ -4,6 +4,8 @@ import { useBlossom } from '../main.jsx';
 import Card from '../components/Card.jsx';
 import Ribbon from '../components/Ribbon.jsx';
 
+const HERO_PHOTO = 'https://i.pinimg.com/736x/77/e1/0b/77e10b4e1e65259a68d87e43bcfd7d72.jpg';
+
 const TESTIMONIALS = [
   { name: 'Kamola R.', city: 'Tashkent', quote: 'Arrived in 50 minutes with crisp stems and a rich, editorial palette.' },
   { name: 'Azizbek T.', city: 'Samarkand', quote: 'The coral roses and hatbox felt genuinely couture. Zero generic wrapping.' },
@@ -19,6 +21,17 @@ const GALLERY_PHOTOS = [
   'https://i.pinimg.com/1200x/a4/c4/6a/a4c46aa1dee01d9857a329cb638807c9.jpg',
 ];
 
+const CATEGORIES = [
+  'Roses',
+  'Tulips',
+  'Peonies',
+  'Mixed Bouquets',
+  'Luxury Bouquets',
+  'Wedding Flowers',
+  'Seasonal Flowers',
+  'Gifts',
+];
+
 export default function Page1() {
   const { products, t, addToCart } = useBlossom();
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -26,51 +39,46 @@ export default function Page1() {
   const bestSellers = products.filter((p) => p.bestSeller).slice(0, 4);
   const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
   const featured = products.filter((p) => p.featured).slice(0, 4);
-  const categories = ['Roses', 'Tulips', 'Peonies', 'Mixed Bouquets', 'Luxury Bouquets', 'Wedding Flowers', 'Seasonal Flowers', 'Gifts'];
 
   return (
     <div>
-      {/* 1-7. Editorial Hero */}
-      <section className="band-olive" style={{ position: 'relative' }}>
-        <span className="blossom-petal" style={{ top: '12%', left: '6%' }} aria-hidden="true" />
-        <span className="blossom-petal" style={{ top: '76%', left: '46%', animationDelay: '3s' }} aria-hidden="true" />
-        <div className="container hero-grid">
-          <div>
-            <p className="card-meta">BLOSSOM ATELIER • TASHKENT</p>
-            <h1 className="hero-title">Flowers Sculpted With Editorial Intention</h1>
-            <p className="hero-copy">
-              Boutique stems, seasonal compositions, and temperature-controlled courier delivery crafted for unforgettable moments.
-            </p>
-            <div className="btn-row">
-              <Link to="/catalog" className="btn-primary">{t.actions.shopNow}</Link>
-              <Link to="/about" className="btn-secondary">{t.actions.explore}</Link>
-            </div>
+      {/* 1-7. Full-Bleed Editorial Hero */}
+      <section className="editorial-hero">
+        <div className="editorial-hero-copy">
+          <p className="card-meta">BLOSSOM ATELIER • TASHKENT</p>
+          <h1 className="hero-title">Flowers Sculpted With Editorial Intention</h1>
+          <p className="hero-copy">
+            Boutique stems, seasonal compositions, and temperature-controlled courier delivery crafted for unforgettable moments.
+          </p>
+          <div className="btn-row">
+            <Link to="/catalog" className="btn-primary">{t.actions.shopNow}</Link>
+            <Link to="/about" className="btn-secondary">{t.actions.explore}</Link>
           </div>
-          <div className="hero-media">
-            <img
-              src="https://i.pinimg.com/1200x/05/63/92/0563926c2abad269be041400bf542d48.jpg"
-              alt="BLOSSOM signature floral composition"
-            />
-          </div>
+        </div>
+        <div className="editorial-hero-photo">
+          <img
+            src={HERO_PHOTO}
+            alt="BLOSSOM editorial hero floral arrangement"
+          />
         </div>
       </section>
 
       <Ribbon />
 
       {/* 8. Popular Categories */}
-      <section className="band-sage">
+      <section className="band-olive">
         <div className="container">
           <div className="section-header">
             <h2>Popular Categories</h2>
             <Link to="/catalog" className="btn-secondary">{t.actions.explore}</Link>
           </div>
           <div className="grid-4">
-            {categories.map((cat, idx) => (
+            {CATEGORIES.map((cat, idx) => (
               <Link
                 key={cat}
                 to={`/catalog?category=${encodeURIComponent(cat)}`}
                 className="blossom-card"
-                style={{ padding: '20px' }}
+                style={{ padding: '22px' }}
               >
                 <span className="card-meta">0{idx + 1}</span>
                 <h3 className="card-title">{t.categories[cat] || cat}</h3>
@@ -115,7 +123,7 @@ export default function Page1() {
       <section className="band-green">
         <div className="container">
           <div className="section-header">
-            <h2>Featured & Seasonal Edit</h2>
+            <h2>Featured &amp; Seasonal Edit</h2>
             <Link to="/about" className="btn-primary">Delivery Zones</Link>
           </div>
           <div className="grid-4">
@@ -149,7 +157,7 @@ export default function Page1() {
 
           <div className="grid-3">
             {TESTIMONIALS.map((item) => (
-              <article key={item.name} className="blossom-card" style={{ padding: '20px' }}>
+              <article key={item.name} className="blossom-card" style={{ padding: '22px' }}>
                 <p>“{item.quote}”</p>
                 <strong>{item.name}</strong>
                 <span className="muted-price">{item.city}</span>
@@ -159,7 +167,7 @@ export default function Page1() {
         </div>
       </section>
 
-      {/* 16-17. Gallery & Promo */}
+      {/* 16-17. Atelier Lookbook & Custom Orders */}
       <section className="band-sage">
         <div className="container">
           <div className="section-header">
@@ -183,7 +191,11 @@ export default function Page1() {
               <h3 className="font-editorial">{selectedProduct.i18n?.en?.name}</h3>
               <button type="button" className="btn-ghost" onClick={() => setSelectedProduct(null)}>✕</button>
             </div>
-            <img src={selectedProduct.image} alt={selectedProduct.i18n?.en?.name} style={{ width: '100%', maxHeight: '320px', borderRadius: '12px', marginBottom: '14px' }} />
+            <img
+              src={selectedProduct.image}
+              alt={selectedProduct.i18n?.en?.name}
+              style={{ width: '100%', maxHeight: '320px', marginBottom: '14px' }}
+            />
             <p>{selectedProduct.i18n?.en?.desc}</p>
             <p><strong>{Number(selectedProduct.priceUzs).toLocaleString()} {t.currency}</strong></p>
             <button
