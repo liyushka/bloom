@@ -9,10 +9,10 @@ export default function Footer() {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email.includes('@')) {
-      notify('Enter a valid email address', 'error');
+      notify(t.footer.badEmail, 'error');
       return;
     }
-    notify('Subscribed to BLOSSOM seasonal notes', 'success');
+    notify(t.footer.subscribed, 'success');
     setEmail('');
   };
 
@@ -22,13 +22,11 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="brand-mark">{t.brand}</div>
-            <p className="hero-copy">
-              Editorial flower boutique in Tashkent crafting seasonal bouquets, wedding florals, and same-day courier gifts.
-            </p>
+            <p className="hero-copy">{t.footer.tagline}</p>
           </div>
 
           <div>
-            <h4 className="font-editorial">Navigation</h4>
+            <h4 className="font-editorial">{t.footer.navTitle}</h4>
             <div className="checkout-form">
               <Link to="/">{t.nav.home}</Link>
               <Link to="/catalog">{t.nav.catalog}</Link>
@@ -39,15 +37,15 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-editorial">Contact</h4>
-            <p>Tashkent, Amir Temur Ave 108</p>
+            <h4 className="font-editorial">{t.footer.contactTitle}</h4>
+            <p>{t.footer.address}</p>
             <p>+998 90 987 65 43</p>
             <p>Telegram: @floristicmagazin_bot</p>
-            <p>Daily: 08:00 – 22:00</p>
+            <p>{t.footer.hours}</p>
           </div>
 
           <div>
-            <h4 className="font-editorial">Newsletter</h4>
+            <h4 className="font-editorial">{t.footer.newsletterTitle}</h4>
             <form onSubmit={handleSubscribe} className="checkout-form">
               <input
                 type="email"
@@ -56,14 +54,14 @@ export default function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <button type="submit" className="btn-primary">Subscribe</button>
+              <button type="submit" className="btn-primary">{t.footer.subscribeBtn}</button>
             </form>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 BLOSSOM Boutique. All rights reserved.</span>
-          <span>Demo storage via localStorage • Payments: Cash & Card on delivery</span>
+          <span>{t.footer.rights}</span>
+          <span>{t.footer.demoNote}</span>
         </div>
       </div>
     </footer>
