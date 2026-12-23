@@ -2,53 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useBlossom } from '../main.jsx';
 
-const COLLAGE_SRC = '/blossom.jpg';
-
 const ABOUT_CARDS = [
+  // Row 1 — blossom1.jpg
   {
     id: 'about-1',
-    pos: '0% 0%',
-    title: {
-      en: 'Signature Brand Card',
-      ru: 'Фирменная карточка',
-      uz: 'Firma kartochkasi',
-    },
-    desc: {
-      en: 'Cotton-candy stationery with bow emblem and editorial typography.',
-      ru: 'Нежно-розовая полиграфия с бантиком и каллиграфией BLOSSOM.',
-      uz: 'Bantikli va nafis tipografiyali pushti firma kartochkasi.',
-    },
-  },
-  {
-    id: 'about-2',
-    pos: '50% 0%',
-    title: {
-      en: 'QR & Social Insert',
-      ru: 'Визитки и QR-код',
-      uz: 'Vizitka va QR-kod',
-    },
-    desc: {
-      en: 'Double-sided cards linking straight to our storefront and socials.',
-      ru: 'Двусторонние визитки с быстрым переходом на сайт и соцсети.',
-      uz: 'Sayt va ijtimoiy tarmoqlarga o‘tuvchi ikki tomonlama vizitkalar.',
-    },
-  },
-  {
-    id: 'about-3',
-    pos: '100% 0%',
-    title: {
-      en: 'Florist Atelier Look',
-      ru: 'Образ флориста',
-      uz: 'Florist libosi',
-    },
-    desc: {
-      en: 'Cherry-cola apron and soft blush wrapping for daily studio work.',
-      ru: 'Бордовый фартук и пудровая упаковка для ежедневной работы.',
-      uz: 'Kundalik ish uchun bordo fartuk va nafis o‘ram.',
-    },
-  },
-  {
-    id: 'about-4',
+    src: '/blossom1.jpg',
     pos: '0% 50%',
     title: {
       en: 'Boutique Facade',
@@ -62,7 +20,8 @@ const ABOUT_CARDS = [
     },
   },
   {
-    id: 'about-5',
+    id: 'about-2',
+    src: '/blossom1.jpg',
     pos: '50% 50%',
     title: {
       en: 'Satin & Grosgrain Ribbons',
@@ -76,7 +35,8 @@ const ABOUT_CARDS = [
     },
   },
   {
-    id: 'about-6',
+    id: 'about-3',
+    src: '/blossom1.jpg',
     pos: '100% 50%',
     title: {
       en: 'Gift Tote Packaging',
@@ -89,9 +49,59 @@ const ABOUT_CARDS = [
       uz: 'Guldasta shaklini saqlovchi mustahkam sovg‘a paketlari.',
     },
   },
+
+  // Row 2 — blossom2.jpg
+  {
+    id: 'about-4',
+    src: '/blossom2.jpg',
+    pos: '0% 50%',
+    title: {
+      en: 'Signature Brand Card',
+      ru: 'Фирменная карточка',
+      uz: 'Firma kartochkasi',
+    },
+    desc: {
+      en: 'Cotton-candy stationery with bow emblem and editorial typography.',
+      ru: 'Нежно-розовая полиграфия с бантиком и каллиграфией BLOSSOM.',
+      uz: 'Bantikli va nafis tipografiyali pushti firma kartochkasi.',
+    },
+  },
+  {
+    id: 'about-5',
+    src: '/blossom2.jpg',
+    pos: '50% 50%',
+    title: {
+      en: 'QR & Social Insert',
+      ru: 'Визитки и QR-код',
+      uz: 'Vizitka va QR-kod',
+    },
+    desc: {
+      en: 'Double-sided cards linking straight to our storefront and socials.',
+      ru: 'Двусторонние визитки с быстрым переходом на сайт и соцсети.',
+      uz: 'Sayt va ijtimoiy tarmoqlarga o‘tuvchi ikki tomonlama vizitkalar.',
+    },
+  },
+  {
+    id: 'about-6',
+    src: '/blossom2.jpg',
+    pos: '100% 50%',
+    title: {
+      en: 'Florist Atelier Look',
+      ru: 'Образ флориста',
+      uz: 'Florist libosi',
+    },
+    desc: {
+      en: 'Cherry-cola apron and soft blush wrapping for daily studio work.',
+      ru: 'Бордовый фартук и пудровая упаковка для ежедневной работы.',
+      uz: 'Kundalik ish uchun bordo fartuk va nafis o‘ram.',
+    },
+  },
+
+  // Row 3 — blossom3.jpg
   {
     id: 'about-7',
-    pos: '0% 100%',
+    src: '/blossom3.jpg',
+    pos: '0% 50%',
     title: {
       en: 'Hand-Tied Bouquet',
       ru: 'Авторский букет',
@@ -105,7 +115,8 @@ const ABOUT_CARDS = [
   },
   {
     id: 'about-8',
-    pos: '50% 100%',
+    src: '/blossom3.jpg',
+    pos: '50% 50%',
     title: {
       en: 'Reception Corner',
       ru: 'Зона приёма',
@@ -119,7 +130,8 @@ const ABOUT_CARDS = [
   },
   {
     id: 'about-9',
-    pos: '100% 100%',
+    src: '/blossom3.jpg',
+    pos: '100% 50%',
     title: {
       en: 'Embossed Note Envelope',
       ru: 'Конверт с тиснением',
@@ -177,15 +189,15 @@ export default function Page4() {
           <div className="grid-3">
             {ABOUT_CARDS.map((card, idx) => (
               <article key={card.id} className="blossom-card">
-                <div className="card-media" style={{ padding: 0 }}>
+                <div className="card-media" style={{ margin: '8px 8px 0' }}>
                   <div
                     role="img"
                     aria-label={pick(card.title)}
                     style={{
                       width: '100%',
                       height: '100%',
-                      backgroundImage: `url("${COLLAGE_SRC}")`,
-                      backgroundSize: '300% 300%',
+                      backgroundImage: `url("${card.src}")`,
+                      backgroundSize: '312% 108%',
                       backgroundPosition: card.pos,
                       backgroundRepeat: 'no-repeat',
                     }}
