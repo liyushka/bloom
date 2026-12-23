@@ -1,139 +1,223 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useBlossom } from '../main.jsx';
-import Ribbon from '../components/Ribbon.jsx';
 
-const DELIVERY_ZONES = [
-  { zone: 'Central Tashkent (Mirzo Ulugbek, Yakkasaray, Yunusabad)', window: '60 – 90 min', price: '35,000 UZS' },
-  { zone: 'Outer Tashkent Districts & Sergeli', window: '90 – 150 min', price: '55,000 UZS' },
-  { zone: 'Boutique Pickup (Amir Temur Ave 108)', window: 'Ready in 30 min', price: 'Free' },
-  { zone: 'Scheduled VIP / Wedding Event Fleet', window: 'Exact slot', price: 'Custom quote' },
+const COLLAGE_SRC = '/blossom.jpg';
+
+const ABOUT_CARDS = [
+  {
+    id: 'about-1',
+    pos: '0% 0%',
+    title: {
+      en: 'Signature Brand Card',
+      ru: 'Фирменная карточка',
+      uz: 'Firma kartochkasi',
+    },
+    desc: {
+      en: 'Cotton-candy stationery with bow emblem and editorial typography.',
+      ru: 'Нежно-розовая полиграфия с бантиком и каллиграфией BLOSSOM.',
+      uz: 'Bantikli va nafis tipografiyali pushti firma kartochkasi.',
+    },
+  },
+  {
+    id: 'about-2',
+    pos: '50% 0%',
+    title: {
+      en: 'QR & Social Insert',
+      ru: 'Визитки и QR-код',
+      uz: 'Vizitka va QR-kod',
+    },
+    desc: {
+      en: 'Double-sided cards linking straight to our storefront and socials.',
+      ru: 'Двусторонние визитки с быстрым переходом на сайт и соцсети.',
+      uz: 'Sayt va ijtimoiy tarmoqlarga o‘tuvchi ikki tomonlama vizitkalar.',
+    },
+  },
+  {
+    id: 'about-3',
+    pos: '100% 0%',
+    title: {
+      en: 'Florist Atelier Look',
+      ru: 'Образ флориста',
+      uz: 'Florist libosi',
+    },
+    desc: {
+      en: 'Cherry-cola apron and soft blush wrapping for daily studio work.',
+      ru: 'Бордовый фартук и пудровая упаковка для ежедневной работы.',
+      uz: 'Kundalik ish uchun bordo fartuk va nafis o‘ram.',
+    },
+  },
+  {
+    id: 'about-4',
+    pos: '0% 50%',
+    title: {
+      en: 'Boutique Facade',
+      ru: 'Фасад бутика',
+      uz: 'Butik fasadi',
+    },
+    desc: {
+      en: 'Awning blooms, warm lanterns, and an inviting entrance in Tashkent.',
+      ru: 'Цветочный козырёк, тёплый свет и узнаваемый вход в ателье.',
+      uz: 'Gulli soyabon, iliq chiroqlar va shinam kirish qismi.',
+    },
+  },
+  {
+    id: 'about-5',
+    pos: '50% 50%',
+    title: {
+      en: 'Satin & Grosgrain Ribbons',
+      ru: 'Ленты Cherry & Pink',
+      uz: 'Atlas va lenta to‘plami',
+    },
+    desc: {
+      en: 'Custom printed ribbons in deep cherry and cotton-candy shades.',
+      ru: 'Фирменные ленты в оттенках вишнёвой колы и сахарной ваты.',
+      uz: 'Olcha va pushti tusdagi maxsus yozuvli lentalar.',
+    },
+  },
+  {
+    id: 'about-6',
+    pos: '100% 50%',
+    title: {
+      en: 'Gift Tote Packaging',
+      ru: 'Подарочный пакет',
+      uz: 'Sovg‘a paketi',
+    },
+    desc: {
+      en: 'Structured boxes and bags designed to carry stems upright.',
+      ru: 'Плотные пакеты и коробки, сохраняющие форму композиции.',
+      uz: 'Guldasta shaklini saqlovchi mustahkam sovg‘a paketlari.',
+    },
+  },
+  {
+    id: 'about-7',
+    pos: '0% 100%',
+    title: {
+      en: 'Hand-Tied Bouquet',
+      ru: 'Авторский букет',
+      uz: 'Mualliflik guldastasi',
+    },
+    desc: {
+      en: 'Layered blush roses and hydrangeas finished with a dark bow.',
+      ru: 'Воздушные розы и гортензии с акцентом на тёмном банте.',
+      uz: 'To‘q bantikli nozik atirgullar va gortenziya guldastasi.',
+    },
+  },
+  {
+    id: 'about-8',
+    pos: '50% 100%',
+    title: {
+      en: 'Reception Corner',
+      ru: 'Зона приёма',
+      uz: 'Kutib olish burchagi',
+    },
+    desc: {
+      en: 'Marble counter, sculptural arch, and fresh seasonal stems.',
+      ru: 'Мраморная стойка, арка с логотипом и свежие букеты дня.',
+      uz: 'Marmar peshtaxta, logotipli arka va yangi gullar.',
+    },
+  },
+  {
+    id: 'about-9',
+    pos: '100% 100%',
+    title: {
+      en: 'Embossed Note Envelope',
+      ru: 'Конверт с тиснением',
+      uz: 'Bo‘rttirma konvert',
+    },
+    desc: {
+      en: 'Tactile envelope for handwritten wishes accompanying every order.',
+      ru: 'Тактильный конверт для тёплой записки к каждому заказу.',
+      uz: 'Har bir buyurtma uchun tabrik xati solinadigan konvert.',
+    },
+  },
 ];
 
-const FAQS = [
-  {
-    q: 'How do you keep stems fresh during winter courier delivery?',
-    a: 'Every bouquet leaves our atelier in hydrated sleeves inside insulated thermal bags, with a handwritten care card and flower food packet.',
-  },
-  {
-    q: 'Can I schedule delivery for a specific date and time?',
-    a: 'Yes. Select your preferred delivery date and window inside the slide-out cart checkout before submitting.',
-  },
-  {
-    q: 'Which payment methods are supported?',
-    a: 'Cash and card on delivery are supported in UZS. Online card gateways are not simulated in this demo build.',
-  },
-  {
-    q: 'Are orders and products stored in a shared database?',
-    a: 'No. This demo uses browser-local localStorage for products, favorites, cart, and orders, while new orders can notify Telegram via the Vercel serverless API.',
-  },
+const DELIVERY_ZONES = [
+  { zone: 'Mirzo Ulugbek & Yunusabad', eta: '45–75 min', fee: '35,000 UZS' },
+  { zone: 'Yakkasaray & Shaykhontohur', eta: '40–70 min', fee: '35,000 UZS' },
+  { zone: 'Chilonzor & Sergeli', eta: '60–95 min', fee: '45,000 UZS' },
+  { zone: 'Boutique Pickup (Tashkent)', eta: 'Ready in 30 min', fee: 'Free' },
 ];
 
 export default function Page4() {
-  const { t } = useBlossom();
-  const [openFaq, setOpenFaq] = useState(0);
+  const { lang, t } = useBlossom();
+
+  const pick = (obj) => obj?.[lang] || obj?.en || '';
 
   return (
     <div>
-      <section className="band-sage" style={{ position: 'relative' }}>
-        <span className="blossom-petal" style={{ top: '18%', right: '8%' }} aria-hidden="true" />
-        <div className="container hero-grid">
-          <div>
-            <p className="card-meta">STORY • CRAFT • LOGISTICS</p>
-            <h1 className="hero-title">{t.nav.about}</h1>
-            <p className="hero-copy">
-              BLOSSOM began as an editorial flower studio focused on sculptural proportion, rich botanical contrast, and reliable same-day delivery across Tashkent.
-            </p>
-            <div className="btn-row">
-              <Link to="/catalog" className="btn-primary">{t.actions.shopNow}</Link>
-              <Link to="/contact" className="btn-secondary">Contact Atelier</Link>
-            </div>
-          </div>
-          <div className="hero-media">
-            <img
-              src="https://i.pinimg.com/736x/ac/39/07/ac390772bb2747750d36ed10e25b970c.jpg"
-              alt="BLOSSOM florists preparing a botanical bouquet"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="band-peach">
+      <section className="band-sage">
         <div className="container">
           <div className="section-header">
-            <h2>Philosophy & Bouquet Preparation</h2>
+            <div>
+              <p className="card-meta">BLOSSOM ATELIER</p>
+              <h2>{t.nav.about}</h2>
+            </div>
+            <Link to="/catalog" className="btn-primary">{t.actions.shopNow}</Link>
           </div>
-          <div className="grid-3">
-            <article className="blossom-card" style={{ padding: '22px' }}>
-              <span className="card-meta">01 • SELECTION</span>
-              <h3 className="card-title">Flower Selection</h3>
-              <p>We inspect petal density, stem hydration, and color harmony across roses, tulips, peonies, and seasonal branches.</p>
-            </article>
-            <article className="blossom-card" style={{ padding: '22px' }}>
-              <span className="card-meta">02 • FLORISTS</span>
-              <h3 className="card-title">Our Florists</h3>
-              <p>Editorial designers balance negative space, linen or hatbox textures, and natural movement without rigid filler.</p>
-            </article>
-            <article className="blossom-card" style={{ padding: '22px' }}>
-              <span className="card-meta">03 • PREPARATION</span>
-              <h3 className="card-title">Bouquet Preparation</h3>
-              <p>Stems are freshly conditioned, spiral-tied, photographed prior to dispatch, and logged in our order queue.</p>
-            </article>
-          </div>
+          <p className="hero-copy">
+            {lang === 'ru'
+              ? 'Мы собираем букеты из свежих поставок, продумываем упаковку до мелочей и доставляем заказы с бережным контролем температуры.'
+              : lang === 'uz'
+                ? 'Biz yangi gullardan guldastalar tuzamiz, har bir detalni o‘ylaymiz va buyurtmalarni ehtiyotkorlik bilan yetkazamiz.'
+                : 'We craft bouquets from chilled arrivals, design every packaging detail intentionally, and deliver with care.'}
+          </p>
         </div>
       </section>
 
       <section className="band-olive">
         <div className="container">
           <div className="section-header">
-            <h2>Delivery Zones & Pricing</h2>
+            <h2>
+              {lang === 'ru' ? 'Атмосфера и детали бутика' : lang === 'uz' ? 'Butik muhiti va detallar' : 'Studio World & Details'}
+            </h2>
           </div>
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Zone / Option</th>
-                <th>Estimated Window</th>
-                <th>Fee (UZS)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DELIVERY_ZONES.map((row) => (
-                <tr key={row.zone}>
-                  <td><strong>{row.zone}</strong></td>
-                  <td>{row.window}</td>
-                  <td>{row.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+
+          <div className="grid-3">
+            {ABOUT_CARDS.map((card, idx) => (
+              <article key={card.id} className="blossom-card">
+                <div className="card-media" style={{ padding: 0 }}>
+                  <div
+                    role="img"
+                    aria-label={pick(card.title)}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      backgroundImage: `url("${COLLAGE_SRC}")`,
+                      backgroundSize: '300% 300%',
+                      backgroundPosition: card.pos,
+                      backgroundRepeat: 'no-repeat',
+                    }}
+                  />
+                </div>
+                <div className="card-body">
+                  <div className="card-meta">
+                    <span>0{idx + 1}</span>
+                    <span>BLOSSOM</span>
+                  </div>
+                  <h3 className="card-title">{pick(card.title)}</h3>
+                  <p className="muted-price">{pick(card.desc)}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-
-      <Ribbon />
 
       <section className="band-pink">
         <div className="container">
           <div className="section-header">
-            <h2>Frequently Asked Questions</h2>
+            <h2>{t.home.deliveryZones}</h2>
           </div>
-          <div className="checkout-form">
-            {FAQS.map((item, idx) => {
-              const expanded = openFaq === idx;
-              return (
-                <div key={item.q} className="stat-card">
-                  <button
-                    type="button"
-                    className="btn-ghost full-width"
-                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700 }}
-                    onClick={() => setOpenFaq(expanded ? -1 : idx)}
-                  >
-                    <span>{item.q}</span>
-                    <span>{expanded ? '−' : '+'}</span>
-                  </button>
-                  {expanded && <p style={{ marginTop: '12px', marginBottom: 0 }}>{item.a}</p>}
-                </div>
-              );
-            })}
+          <div className="grid-2">
+            {DELIVERY_ZONES.map((z) => (
+              <div key={z.zone} className="stat-card">
+                <h3 className="card-title">{z.zone}</h3>
+                <p className="muted-price">{z.eta}</p>
+                <p className="card-price">{z.fee}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
